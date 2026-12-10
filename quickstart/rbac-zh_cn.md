@@ -1,6 +1,6 @@
 # RBAC - 基于角色的访问控制
 
-在 Kubernetes 中，确保应用程序在指定的范围内运行, 最佳的做法是，为特定的应用程序的服务帐户授予角色。要详细了解服务帐户权限请阅读 [官方 Kubernetes 文档](https://kubernetes.io/docs/admin/authorization/rbac/#service-account-permissions).
+在 Kubernetes 中，确保应用程序在指定的范围内运行, 最佳的做法是，为特定的应用程序的服务帐户授予角色。要详细了解服务帐户权限请阅读 [官方 Kubernetes 文档](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#service-account-permissions).
 
 Bitnami 写了一个在集群中配置 RBAC 的 [指导](https://docs.bitnami.com/kubernetes/how-to/configure-rbac-in-your-kubernetes-cluster/)，可让你了解 RBAC 基础知识。
 
@@ -11,7 +11,7 @@ Bitnami 写了一个在集群中配置 RBAC 的 [指导](https://docs.bitnami.co
 ## Tiller 和基于角色的访问控制
 
 
-可以在配置 Helm 时使用 `--service-account <NAME>` 参数将服务帐户添加到 Tiller 。前提条件是必须创建一个角色绑定，来指定预先设置的角色 [role](https://kubernetes.io/docs/admin/authorization/rbac/#role-and-clusterrole) 和服务帐户 [service account](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/) 名称。
+可以在配置 Helm 时使用 `--service-account <NAME>` 参数将服务帐户添加到 Tiller 。前提条件是必须创建一个角色绑定，来指定预先设置的角色 [role](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#role-and-clusterrole) 和服务帐户 [service account](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/) 名称。
 
 在前提条件下，并且有了一个具有正确权限的服务帐户，就可以像这样运行一个命令来初始化 Tiller： `helm init --service-account <NAME>`
 
